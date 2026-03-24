@@ -1,0 +1,168 @@
+<Page x:Class="CajeroAutomatico.EstructuraPorCapas.Visuales.Paginas.PaginaResultado"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <Grid Margin="30,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> 
+            <RowDefinition Height="*"/>    
+            <RowDefinition Height="Auto"/> 
+        </Grid.RowDefinitions>
+
+        <!-- Título (sin cambios) -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
+            <Border Width="40" Height="2"
+                    Background="{StaticResource BrushAmbar}"
+                    CornerRadius="1"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,10"/>
+            <TextBlock x:Name="txtTipoRetiro"
+                       Style="{StaticResource EstiloSubtituloCabecera}"
+                       Margin="0,0,0,4"/>
+            <TextBlock Text="Retiro Exitoso"
+                       Style="{StaticResource EstiloTituloPrincipal}"
+                       FontSize="32"/>
+            <TextBlock Text="✔  Puede tomar su dinero"
+                       Foreground="{StaticResource BrushAmbar}"
+                       FontFamily="Segoe UI"
+                       FontSize="13"
+                       HorizontalAlignment="Center"
+                       Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Contenido principal (sin cambios) -->
+        <Grid Grid.Row="1" Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    CornerRadius="10"
+                    BorderThickness="1"
+                    BorderBrush="{StaticResource BrushBordeTarjeta}"
+                    Background="{StaticResource BrushTarjeta}"
+                    Padding="20"
+                    VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="DATOS DEL RETIRO"
+                               Foreground="{StaticResource BrushAmbar}"
+                               FontFamily="Segoe UI"
+                               FontWeight="Bold"
+                               FontSize="11"
+                               Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Tipo de retiro"
+                               Style="{StaticResource EstiloEtiquetaDato}"/>
+                    <TextBlock x:Name="txtDatoTipo"
+                               Style="{StaticResource EstiloValorDato}"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Número identificador"
+                               Style="{StaticResource EstiloEtiquetaDato}"/>
+                    <TextBlock x:Name="txtDatoHex"
+                               Style="{StaticResource EstiloValorDatoMono}"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Fecha y hora"
+                               Style="{StaticResource EstiloEtiquetaDato}"/>
+                    <TextBlock x:Name="txtDatoFecha"
+                               Style="{StaticResource EstiloValorDato}"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Monto retirado"
+                               Style="{StaticResource EstiloEtiquetaDato}"/>
+                    <TextBlock x:Name="txtDatoMonto"
+                               Style="{StaticResource EstiloValorDato}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2"
+                    CornerRadius="10"
+                    BorderThickness="1"
+                    BorderBrush="{StaticResource BrushBordeTarjeta}"
+                    Background="{StaticResource BrushTarjeta}"
+                    Padding="20"
+                    VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="DISTRIBUCIÓN DE BILLETES"
+                               Foreground="{StaticResource BrushAmbar}"
+                               FontFamily="Segoe UI"
+                               FontWeight="Bold"
+                               FontSize="11"
+                               Margin="0,0,0,14"/>
+
+                    <ItemsControl x:Name="listaBilletes">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Etiqueta}"
+                                               Style="{StaticResource EstiloEtiquetaDato}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Cantidad}"
+                                               Style="{StaticResource EstiloValorDato}"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border BorderThickness="0,1,0,0"
+                            BorderBrush="{StaticResource BrushBordeTarjeta}"
+                            Margin="0,12,0,0"
+                            Padding="0,10,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Total billetes"
+                                       Foreground="{StaticResource BrushAmbar}"
+                                       FontFamily="Segoe UI"
+                                       FontWeight="Bold"
+                                       FontSize="12"/>
+                            <TextBlock x:Name="txtTotalBilletes"
+                                       Grid.Column="1"
+                                       Foreground="{StaticResource BrushAmbar}"
+                                       FontFamily="Segoe UI"
+                                       FontWeight="Bold"
+                                       FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Fila de botones: ahora ambos están alineados horizontalmente -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,16,0,0">
+            <Button x:Name="btnPrediccion"
+                    Click="btnPrediccion_Click"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Height="42"
+                    Padding="24,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📊  " Style="{StaticResource EstiloDescripcionBoton}"/>
+                    <TextBlock Text="Predicción de billetes del cajero"
+                               Style="{StaticResource EstiloDescripcionBoton}"/>
+                </StackPanel>
+            </Button>
+
+            <Button Content="Nuevo retiro"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Height="42"
+                    Width="160"
+                    Margin="20,0,0,0"
+                    Click="btnNuevoRetiro_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

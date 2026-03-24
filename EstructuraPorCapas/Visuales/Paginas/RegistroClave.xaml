@@ -1,0 +1,158 @@
+<Page x:Class="CajeroAutomatico.EstructuraPorCapas.Visuales.Paginas.RegistroClave"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <Grid Margin="30,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Título -->
+            <RowDefinition Height="*"/>    <!-- Contenido -->
+            <RowDefinition Height="Auto"/> <!-- Botones -->
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!--  TÍTULO                                 -->
+        <!-- ═══════════════════════════════════════ -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
+            <Border Width="40" Height="2"
+                    Background="{StaticResource BrushAmbar}"
+                    CornerRadius="1"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,10"/>
+            <TextBlock x:Name="txtTipoRetiro"
+                       Style="{StaticResource EstiloSubtituloCabecera}"
+                       Margin="0,0,0,4"/>
+            <TextBlock Text="Ingrese su clave"
+                       Style="{StaticResource EstiloTituloPrincipal}"
+                       FontSize="28"/>
+        </StackPanel>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!--  CONTENIDO CENTRAL                      -->
+        <!-- ═══════════════════════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ── Columna izquierda: input + teclado ── -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+
+                <TextBlock x:Name="txtInstruccion"
+                           Style="{StaticResource EstiloDescripcion}"
+                           HorizontalAlignment="Left"
+                           Margin="0,0,0,8"/>
+
+                <!-- TextBox visible — solo Nequi -->
+                <TextBox x:Name="txtClave"
+                         Style="{StaticResource EstiloTextBoxNumero}"
+                         Visibility="Collapsed"
+                         TextChanged="txtClave_TextChanged"
+                         PreviewTextInput="txtClave_PreviewTextInput"
+                         KeyDown="txtClave_KeyDown"/>
+
+                <!-- PasswordBox oculto — otros retiros -->
+                <PasswordBox x:Name="pwdClave"
+                             Style="{StaticResource EstiloPasswordBox}"
+                             PasswordChanged="pwdClave_PasswordChanged"
+                             KeyDown="pwdClave_KeyDown"/>
+
+                <!-- Teclado numérico -->
+                <UniformGrid Rows="4" Columns="3"
+                             Margin="0,18,0,0"
+                             HorizontalAlignment="Center">
+                    <Button Content="1" Style="{StaticResource EstiloBotonTeclado}" Tag="1" Click="BtnTeclado_Click"/>
+                    <Button Content="2" Style="{StaticResource EstiloBotonTeclado}" Tag="2" Click="BtnTeclado_Click"/>
+                    <Button Content="3" Style="{StaticResource EstiloBotonTeclado}" Tag="3" Click="BtnTeclado_Click"/>
+                    <Button Content="4" Style="{StaticResource EstiloBotonTeclado}" Tag="4" Click="BtnTeclado_Click"/>
+                    <Button Content="5" Style="{StaticResource EstiloBotonTeclado}" Tag="5" Click="BtnTeclado_Click"/>
+                    <Button Content="6" Style="{StaticResource EstiloBotonTeclado}" Tag="6" Click="BtnTeclado_Click"/>
+                    <Button Content="7" Style="{StaticResource EstiloBotonTeclado}" Tag="7" Click="BtnTeclado_Click"/>
+                    <Button Content="8" Style="{StaticResource EstiloBotonTeclado}" Tag="8" Click="BtnTeclado_Click"/>
+                    <Button Content="9" Style="{StaticResource EstiloBotonTeclado}" Tag="9" Click="BtnTeclado_Click"/>
+                    <Button Content="⌫" Style="{StaticResource EstiloBotonTeclado}" Tag="back" Click="BtnTeclado_Click"/>
+                    <Button Content="0" Style="{StaticResource EstiloBotonTeclado}" Tag="0" Click="BtnTeclado_Click"/>
+                    <Button Content="C" Style="{StaticResource EstiloBotonTeclado}" Tag="clear" Click="BtnTeclado_Click"/>
+                </UniformGrid>
+
+            </StackPanel>
+
+            <!-- ── Columna derecha: código Nequi + requisitos ── -->
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+
+                <!-- Panel código — solo visible para Nequi -->
+                <Border x:Name="panelCodigoNequi"
+                        Visibility="Collapsed"
+                        CornerRadius="10"
+                        BorderThickness="1"
+                        BorderBrush="{StaticResource BrushBordeTarjeta}"
+                        Background="{StaticResource BrushTarjeta}"
+                        Padding="16,12"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Código de un solo uso"
+                                   Foreground="{StaticResource BrushTextoApagado}"
+                                   FontFamily="Segoe UI"
+                                   FontSize="11"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtCodigoGenerado"
+                                   Style="{StaticResource EstiloCodigoGenerado}"
+                                   FontSize="28"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtContador"
+                                   Style="{StaticResource EstiloContador}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Requisitos -->
+                <Border CornerRadius="10"
+                        BorderThickness="1"
+                        BorderBrush="{StaticResource BrushBordeTarjeta}"
+                        Background="{StaticResource BrushTarjeta}"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Requisitos"
+                                   Foreground="{StaticResource BrushAmbar}"
+                                   FontFamily="Segoe UI"
+                                   FontWeight="Bold"
+                                   FontSize="12"
+                                   Margin="0,0,0,10"/>
+                        <ItemsControl x:Name="listaRequisitos">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               Style="{StaticResource EstiloRequisito}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!--  BOTONES VOLVER / CONTINUAR             -->
+        <!-- ═══════════════════════════════════════ -->
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Button x:Name="btnVolver"
+                    Content="← Volver"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Width="130" Height="42"
+                    HorizontalAlignment="Left"
+                    Click="btnVolver_Click"/>
+
+            <Button x:Name="btnContinuar"
+                    Content="Continuar →"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Width="130" Height="42"
+                    HorizontalAlignment="Right"
+                    IsEnabled="False"
+                    Click="btnContinuar_Click"/>
+        </Grid>
+
+    </Grid>
+</Page>

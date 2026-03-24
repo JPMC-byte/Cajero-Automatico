@@ -1,0 +1,75 @@
+<Page x:Class="CajeroAutomatico.EstructuraPorCapas.Visuales.Paginas.PaginaInicio"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>  <!-- Botón predicción -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera -->
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center">
+            <Border Width="60" Height="3"
+                    Background="{StaticResource BrushAmbar}"
+                    CornerRadius="2"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,18"/>
+            <TextBlock Text="CAJERO AUTOMÁTICO"
+                       Style="{StaticResource EstiloSubtituloCabecera}"
+                       Margin="0,0,0,6"/>
+            <TextBlock Text="Bienvenido"
+                       Style="{StaticResource EstiloTituloPrincipal}"
+                       Margin="0,0,0,8"/>
+            <TextBlock Text="Seleccione el tipo de retiro que desea realizar"
+                       Style="{StaticResource EstiloDescripcion}"/>
+        </StackPanel>
+
+        <!-- Botones de retiro -->
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,20,0,20">
+
+            <Button x:Name="btnNequi"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Click="btnNequi_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="📱" Style="{StaticResource EstiloIconoBoton}" Margin="0,0,0,8"/>
+                    <TextBlock Text="NEQUI" Style="{StaticResource EstiloNombreBoton}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Retiro por número" Style="{StaticResource EstiloDescripcionBoton}"/>
+                    <TextBlock Text="de celular" Style="{StaticResource EstiloDescripcionBoton}"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnAhorroALaMano"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Click="btnAhorroALaMano_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="🏦" Style="{StaticResource EstiloIconoBoton}" Margin="0,0,0,8"/>
+                    <TextBlock Text="AHORRO A LA MANO" Style="{StaticResource EstiloNombreBoton}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Retiro con cuenta" Style="{StaticResource EstiloDescripcionBoton}"/>
+                    <TextBlock Text="de ahorro básica" Style="{StaticResource EstiloDescripcionBoton}"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="btnCuentaAhorros"
+                    Style="{StaticResource EstiloBotonPrincipal}"
+                    Click="btnCuentaAhorros_Click">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="💳" Style="{StaticResource EstiloIconoBoton}" Margin="0,0,0,8"/>
+                    <TextBlock Text="CUENTA DE AHORROS" Style="{StaticResource EstiloNombreBoton}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Retiro por número" Style="{StaticResource EstiloDescripcionBoton}"/>
+                    <TextBlock Text="de cuenta" Style="{StaticResource EstiloDescripcionBoton}"/>
+                </StackPanel>
+            </Button>
+
+        </StackPanel>
+
+    </Grid>
+</Page>

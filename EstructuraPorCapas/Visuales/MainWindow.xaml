@@ -1,0 +1,79 @@
+﻿<Window x:Class="CajeroAutomatico.EstructuraPorCapas.Visuales.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cajero Automático"
+        Height="600" Width="860"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseDown="Window_MouseDown">
+
+    <Border CornerRadius="12">
+        <Border.Background>
+            <ImageBrush ImageSource="pack://application:,,,/EstructuraPorCapas/Visuales/Imagenes/CajeroAutomaticoImagenStock.jpg"
+                        Stretch="UniformToFill"
+                        Opacity="0.75"/>
+        </Border.Background>
+
+        <Border CornerRadius="10"
+                BorderThickness="2"
+                Opacity="0.97"
+                Background="{StaticResource BrushFondoVentana}">
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#C8860A" Offset="0"/>
+                    <GradientStop Color="#E8A020" Offset="0.75"/>
+                    <GradientStop Color="#F0C040" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>   
+                    <RowDefinition Height="*"/>    
+                    <RowDefinition Height="Auto"/> 
+                </Grid.RowDefinitions>
+
+                <!--  Barra superiror  -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="25"/>
+                        <ColumnDefinition Width="25"/>
+                        <ColumnDefinition Width="5"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Style="{StaticResource EstiloEtiquetaBarra}"/>
+
+                    <Button x:Name="btnMinimizar"
+                            Grid.Column="1"
+                            Style="{StaticResource EstiloBotonMinimizar}"
+                            Click="btnMinimizar_Click"/>
+
+                    <Button x:Name="btnCerrar"
+                            Grid.Column="2"
+                            Style="{StaticResource EstiloBotonCerrar}"
+                            Click="btnCerrar_Click"/>
+                </Grid>
+
+                <!--  Panel central  -->
+                <Frame x:Name="MarcoNavegacion"
+                    Grid.Row="1"
+                    VerticalAlignment="Stretch"
+                    HorizontalAlignment="Stretch"
+                    NavigationUIVisibility="Hidden"/>
+
+                <!--  Pie de pagina  -->
+                <Border Grid.Row="2"
+                        Style="{StaticResource EstiloPiePagina}">
+                    <TextBlock Text="© 2026 - Parcial primer corte | Cajero automatico - Sistemas de información"
+                               Style="{StaticResource EstiloTextoPie}"/>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Border>
+</Window>
