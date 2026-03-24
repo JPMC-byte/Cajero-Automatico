@@ -36,7 +36,6 @@
                     <RowDefinition Height="Auto"/> 
                 </Grid.RowDefinitions>
 
-                <!--  Barra superiror  -->
                 <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition/>
@@ -59,14 +58,12 @@
                             Click="btnCerrar_Click"/>
                 </Grid>
 
-                <!--  Panel central  -->
                 <Frame x:Name="MarcoNavegacion"
                     Grid.Row="1"
                     VerticalAlignment="Stretch"
                     HorizontalAlignment="Stretch"
                     NavigationUIVisibility="Hidden"/>
 
-                <!--  Pie de pagina  -->
                 <Border Grid.Row="2"
                         Style="{StaticResource EstiloPiePagina}">
                     <TextBlock Text="© 2026 - Parcial primer corte | Cajero automatico - Sistemas de información"

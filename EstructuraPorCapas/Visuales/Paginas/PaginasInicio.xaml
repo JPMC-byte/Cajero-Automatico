@@ -9,11 +9,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>  <!-- Botón predicción -->
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Cabecera -->
         <StackPanel Grid.Row="1" HorizontalAlignment="Center">
             <Border Width="60" Height="3"
                     Background="{StaticResource BrushAmbar}"
@@ -30,7 +29,6 @@
                        Style="{StaticResource EstiloDescripcion}"/>
         </StackPanel>
 
-        <!-- Botones de retiro -->
         <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
