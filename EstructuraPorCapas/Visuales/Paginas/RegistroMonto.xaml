@@ -10,8 +10,6 @@
             <RowDefinition Height="Auto"/> 
         </Grid.RowDefinitions>
 
-        <!--  Titulo  -->
-
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
             <Border Width="40" Height="2"
                     Background="{StaticResource BrushAmbar}"
@@ -28,8 +26,6 @@
                        Style="{StaticResource EstiloDescripcion}"
                        Margin="0,4,0,0"/>
         </StackPanel>
-
-        <!--  Botones de monto  -->
 
         <UniformGrid Grid.Row="1"
                      Rows="2" Columns="4"
@@ -88,8 +84,6 @@
 
         </UniformGrid>
 
-        <!-- Botones Volver / Continuar + Booton de monto personalizado -->
-        
         <Grid Grid.Row="2" Margin="0,16,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>

@@ -10,7 +10,6 @@
             <RowDefinition Height="Auto"/> 
         </Grid.RowDefinitions>
 
-        <!-- Título -->
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
             <Border Width="40" Height="2"
                     Background="{StaticResource BrushAmbar}"
@@ -25,7 +24,6 @@
                        FontSize="28"/>
         </StackPanel>
 
-        <!-- Contenido central -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -33,7 +31,6 @@
                 <ColumnDefinition Width="200"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Textbox y teclado numerico -->
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                 <TextBlock x:Name="txtInstruccion"
                            Style="{StaticResource EstiloDescripcion}"
@@ -64,7 +61,6 @@
                 </UniformGrid>
             </StackPanel>
 
-            <!-- Requisitos -->
             <Border Grid.Column="2"
                     CornerRadius="10"
                     BorderThickness="1"
@@ -91,7 +87,6 @@
             </Border>
         </Grid>
 
-        <!-- Botones Volver / Continuar -->
         <Grid Grid.Row="2" Margin="0,16,0,0">
             <Button x:Name="btnVolver"
                     Content="← Volver"

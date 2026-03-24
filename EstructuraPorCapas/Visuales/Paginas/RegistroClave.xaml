@@ -5,14 +5,11 @@
 
     <Grid Margin="30,20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Título -->
-            <RowDefinition Height="*"/>    <!-- Contenido -->
-            <RowDefinition Height="Auto"/> <!-- Botones -->
+            <RowDefinition Height="Auto"/> 
+            <RowDefinition Height="*"/>    
+            <RowDefinition Height="Auto"/> 
         </Grid.RowDefinitions>
 
-        <!-- ═══════════════════════════════════════ -->
-        <!--  TÍTULO                                 -->
-        <!-- ═══════════════════════════════════════ -->
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,14">
             <Border Width="40" Height="2"
                     Background="{StaticResource BrushAmbar}"
@@ -27,9 +24,6 @@
                        FontSize="28"/>
         </StackPanel>
 
-        <!-- ═══════════════════════════════════════ -->
-        <!--  CONTENIDO CENTRAL                      -->
-        <!-- ═══════════════════════════════════════ -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -37,7 +31,6 @@
                 <ColumnDefinition Width="200"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ── Columna izquierda: input + teclado ── -->
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
 
                 <TextBlock x:Name="txtInstruccion"
@@ -45,7 +38,6 @@
                            HorizontalAlignment="Left"
                            Margin="0,0,0,8"/>
 
-                <!-- TextBox visible — solo Nequi -->
                 <TextBox x:Name="txtClave"
                          Style="{StaticResource EstiloTextBoxNumero}"
                          Visibility="Collapsed"
@@ -53,13 +45,11 @@
                          PreviewTextInput="txtClave_PreviewTextInput"
                          KeyDown="txtClave_KeyDown"/>
 
-                <!-- PasswordBox oculto — otros retiros -->
                 <PasswordBox x:Name="pwdClave"
                              Style="{StaticResource EstiloPasswordBox}"
                              PasswordChanged="pwdClave_PasswordChanged"
                              KeyDown="pwdClave_KeyDown"/>
 
-                <!-- Teclado numérico -->
                 <UniformGrid Rows="4" Columns="3"
                              Margin="0,18,0,0"
                              HorizontalAlignment="Center">
@@ -79,10 +69,8 @@
 
             </StackPanel>
 
-            <!-- ── Columna derecha: código Nequi + requisitos ── -->
             <StackPanel Grid.Column="2" VerticalAlignment="Center">
 
-                <!-- Panel código — solo visible para Nequi -->
                 <Border x:Name="panelCodigoNequi"
                         Visibility="Collapsed"
                         CornerRadius="10"
@@ -107,7 +95,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Requisitos -->
                 <Border CornerRadius="10"
                         BorderThickness="1"
                         BorderBrush="{StaticResource BrushBordeTarjeta}"
@@ -134,9 +121,6 @@
             </StackPanel>
         </Grid>
 
-        <!-- ═══════════════════════════════════════ -->
-        <!--  BOTONES VOLVER / CONTINUAR             -->
-        <!-- ═══════════════════════════════════════ -->
         <Grid Grid.Row="2" Margin="0,16,0,0">
             <Button x:Name="btnVolver"
                     Content="← Volver"
